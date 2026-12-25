@@ -1,5 +1,8 @@
 import time
 from fastapi import FastAPI
+@app.get("/version")
+def get_version():
+    return {"version": "v2.0.0", "service": "FleetSense Phase 2 API"}
 
 app = FastAPI(title="FleetSense Phase 2 API", version="2.0.0")
 START_TIME = time.time()
