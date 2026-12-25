@@ -12,6 +12,7 @@ Hourly taxi demand forecasting system (7-day / 168-hour horizon per zone) built 
 | **API & Orchestration Lead** | Viren | FastAPI `/predict` & `/health` endpoints, Prefect workflow orchestration, schema validation | Integration testing & API contract docs |
 | **DevOps, QA & Dashboard Lead** | Sakthi | Repo setup (`Makefile`, locked deps, GitHub Actions CI), Docker, Streamlit UI | Final presentation deck & end-to-end QA |
 
+
 # Live Deployment
 
 - **Service:** [FleetSense-Phase-2-api](https://fleetsense-phase-2-api.onrender.com) (Render — Docker, `singapore`)
@@ -19,7 +20,7 @@ Hourly taxi demand forecasting system (7-day / 168-hour horizon per zone) built 
 - **Version / Health Check:** https://fleetsense-phase-2-api.onrender.com/version
 - **Forecast Endpoint:** https://fleetsense-phase-2-api.onrender.com/forecast?level=zone&horizon_hours=24
 
-> Note: Free tier instance inactive asel tar pahilya request la cold start mule ~30–50 seconds lagu shaktat.
+.
 >
 
 # Week 3: Model Comparison (3 Rolling-Origin Folds)
