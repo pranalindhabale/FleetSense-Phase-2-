@@ -37,3 +37,7 @@ def get_forecast(level: str = "zone", horizon_hours: int = 168):
         "horizon_hours": h,
         "data": {k: v[:h] for k, v in ZONE_FORECASTS.items()},
     }
+
+@app.get("/version")
+def get_version():
+    return {"version": "v2.0.0", "service": "FleetSense Phase 2 API"}
