@@ -1,6 +1,5 @@
 import time
 from fastapi import FastAPI
-from fastapi import FastAPI
 
 app = FastAPI(title="FleetSense Phase 2 API", version="v2.0.0")
 
@@ -10,9 +9,6 @@ def root():
     return {"status": "ok", "service": "FleetSense Phase 2 API"}
 
 
-@app.get("/version")
-def get_version():
-    return {"version": "v2.0.0", "service": "FleetSense Phase 2 API"}
 @app.get("/version")
 def get_version():
     return {"version": "v2.0.0", "service": "FleetSense Phase 2 API"}
