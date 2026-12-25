@@ -27,3 +27,12 @@ Hourly taxi demand forecasting system (7-day / 168-hour horizon per zone) built 
 - **Model Family 1:** LightGBM (`LGBMRegressor` with hour, dayofweek, lag_1, lag_24)
 - **Model Family 2:** statsmodels ARIMA (`order=(1,0,1)`)
 - **Validation:** 3 rolling-origin folds evaluated on MAE and RMSE.
+
+## Live Deployment
+
+- **Service:** [FleetSense-Phase-2-api](https://fleetsense-phase-2-api.onrender.com) (Render — Docker, `singapore`)
+- **API Docs (Swagger):** https://fleetsense-phase-2-api.onrender.com/docs
+- **Version / Health Check:** https://fleetsense-phase-2-api.onrender.com/version
+- **Forecast Endpoint:** https://fleetsense-phase-2-api.onrender.com/forecast?level=zone&horizon_hours=24
+
+> Note: Free tier instance inactive asel tar pahilya request la cold start mule ~30–50 seconds lagu shaktat.
