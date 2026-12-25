@@ -20,7 +20,15 @@ Hourly taxi demand forecasting system (7-day / 168-hour horizon per zone) built 
 - **Forecast Endpoint:** https://fleetsense-phase-2-api.onrender.com/forecast?level=zone&horizon_hours=24
 
 > Note: Free tier instance inactive asel tar pahilya request la cold start mule ~30–50 seconds lagu shaktat.
-> 
+>
+
+# Week 3: Model Comparison (3 Rolling-Origin Folds)
+- **Baseline:** Seasonal-Naive
+- **Model Family 1:** LightGBM (`LGBMRegressor` with hour, dayofweek, lag_1, lag_24)
+- **Model Family 2:** statsmodels ARIMA (`order=(1,0,1)`)
+- **Validation:** 3 rolling-origin folds evaluated on MAE and RMSE.
+
+#
 
 ## Repository Structure
 
@@ -31,11 +39,5 @@ Hourly taxi demand forecasting system (7-day / 168-hour horizon per zone) built 
 │   └── test_exclusion.py     # Unit tests verifying zero company IDs remain & share accuracy
 └── README.md
 
-
-## Week 3: Model Comparison (3 Rolling-Origin Folds)
-- **Baseline:** Seasonal-Naive
-- **Model Family 1:** LightGBM (`LGBMRegressor` with hour, dayofweek, lag_1, lag_24)
-- **Model Family 2:** statsmodels ARIMA (`order=(1,0,1)`)
-- **Validation:** 3 rolling-origin folds evaluated on MAE and RMSE.
 
 #
