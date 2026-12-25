@@ -20,3 +20,10 @@ Hourly taxi demand forecasting system (7-day / 168-hour horizon per zone) built 
 ├── tests/
 │   └── test_exclusion.py     # Unit tests verifying zero company IDs remain & share accuracy
 └── README.md
+
+
+## Week 3: Model Comparison (3 Rolling-Origin Folds)
+- **Baseline:** Seasonal-Naive
+- **Model Family 1:** LightGBM (`LGBMRegressor` with hour, dayofweek, lag_1, lag_24)
+- **Model Family 2:** statsmodels ARIMA (`order=(1,0,1)`)
+- **Validation:** 3 rolling-origin folds evaluated on MAE and RMSE.
