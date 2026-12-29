@@ -1,27 +1,94 @@
+# FleetSense Phase 2 - Model Card
 
-# Model Card — FleetSense Phase 2
+## 1. Intended Use
 
-## Intended Use
-This model forecasts hourly net bike-dock demand (pickups minus returns per hour) across zones for the Riverside Pedal Network. It is designed to support short-term dock rebalancing, shift staffing, and operational planning via a live FastAPI prediction service.
+The forecasting service predicts hourly demand at zone
+and district levels for Saffron Lane Kitchens, according
+to the available PRD summary.
 
-## Training Data
-- **Source:** `docs/zone_hourly_demand.parquet`
-- **Structure:** 4,032 rows across 3 columns (`pickup_hour`, `zone_id`, `demand`).
-- **Aggregation & Rule:** Aggregated hourly net demand following the client rule (`pickups - returns` per hour per zone).
-- **Validation Split:** 3 rolling-origin folds with chronological ordering to prevent data leakage.
+The forecasts support delivery planning, staffing and
+resource allocation for horizons of up to 168 hours.
 
-## Metrics by Segment
-Models evaluated across 3 rolling-origin folds using **MAE** and **RMSE**:
+## 2. Model Information
 
-| Model Family | Features / Configuration | Validation Setup | Status |
-|---|---|---|---|
-| **Seasonal-Naive (Baseline)** | Previous horizon values | 3 rolling-origin folds | Baseline benchmark |
-| **LightGBM (`LGBMRegressor`)** | `hour`, `dayofweek`, `lag_1`, `lag_24` | 3 rolling-origin folds | Logged in MLflow |
-| **statsmodels ARIMA** | `order=(1, 0, 1)` | 3 rolling-origin folds | Logged in MLflow |
+- Model: Seasonal Naive
+- Seasonal lag: 168 hours
+- Forecast horizon: 1 to 168 hours
+- Supported levels: Zone and District
+- Serving framework: FastAPI
 
-*(Note: Replace or append exact fold-by-fold MAE/RMSE numbers from your Colab `results_df` output table as needed.)*
+The model uses demand from the corresponding hour
+of the previous week.
 
-## Known Weaknesses
-- **Limited History:** With a compact historical window, long-horizon weekly seasonality (`lag_168`) and full SARIMA seasonal differencing may underfit or fail to converge on small folds.
-- **Exogenous Shocks:** The current model does not incorporate live weather, public holidays, or special city events, which can cause sudden demand spikes or drops.
-- **Zone-Level Sparsity:** Low-volume zones can show higher relative error percentages compared to aggregated system-wide hourly demand.
+## 3. Training and Evaluation Data
+
+- Source: docs/zone_hourly_demand.parquet
+- Historical period: 1-28 November 2026
+- Total records: 4,032
+- Zones: 6
+- Districts: 3
+- Records per zone: 672
+- Missing values: 0
+- Duplicate zone-hour records: 0
+
+The source and relationship to the proposed 2024 NYC
+TLC dataset require confirmation before release.
+
+## 4. Validation Method
+
+Three chronological weekly validation folds were used
+to evaluate the seasonal-naive baseline.
+
+Evaluation metrics include Mean Absolute Error (MAE)
+and Root Mean Squared Error (RMSE).
+
+## 5. Overall Performance
+
+| Metric | Value |
+|---|---:|
+| MAE | 2.6181 |
+| RMSE | 3.2358 |
+
+## 6. Metrics by Hour Band
+
+| Hour Band | MAE | RMSE |
+|---|---:|---:|
+| Night (00-05) | 2.5397 | 3.1802 |
+| Morning (06-11) | 2.7288 | 3.3323 |
+| Afternoon (12-17) | 2.6071 | 3.1900 |
+| Evening (18-23) | 2.5966 | 3.2385 |
+
+## 7. Metrics by Zone
+
+| Zone | MAE | RMSE |
+|---|---:|---:|
+| Zone 1 | 2.6647 | 3.3408 | 
+| Zone 2 | 2.6567 | 3.2505 |
+| Zone 3 | 2.6091 | 3.2186 |
+| Zone 4 | 2.6270 | 3.2660 |
+| Zone 5 | 2.6052 | 3.1795 |
+| Zone 6 | 2.5456 | 3.1563 |
+
+## 8. Key Findings
+
+- Morning hours recorded the highest forecast error.
+- Night hours recorded the lowest forecast error.
+- Zone 1 recorded the highest zone-level MAE.
+- Zone 6 recorded the lowest zone-level MAE.
+
+## 9. Known Weaknesses
+
+- Historical data covers only four weeks.
+- Sudden demand changes may reduce forecast accuracy.
+- Weather, holidays and special events are excluded.
+- Weekly forecasts depend on previous-week demand.
+- Prediction intervals are currently unavailable
+  in the reviewed API implementation.
+
+## 10. Model Selection
+
+Seasonal Naive is the current serving baseline.
+
+Final comparative performance against LightGBM
+and ARIMA requires verified training results
+and MLflow experiment records.

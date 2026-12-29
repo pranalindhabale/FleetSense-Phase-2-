@@ -1,98 +1,74 @@
-
 # FleetSense Phase 2 - Test Report
 
 **Prepared by:** Devamshu Paruchuri
-**Project:** FleetSense Phase 2
-**Date:** 26 December 2026
+**Updated:** 29 December 2026
 
 ## 1. Objective
 
-Verify the reliability of data validation, pipeline
-processing and model evaluation components through
-automated unit testing.
+Validate forecasting API functionality, model evaluation
+accuracy and district aggregation consistency.
 
 ## 2. Testing Environment
 
-- Python
+- Python 3.14.5 (Local)
+- Python 3.11 (CI configuration)
 - Pytest
 - Pandas
 - NumPy
-- DuckDB
-- GitHub
+- FastAPI
+- HTTPX
 
-## 3. Testing Scope
+## 3. Test Results
 
-- Data quality validation
-- Invalid input handling
-- Pipeline execution
-- Model error calculation
-- Seasonal-naive baseline comparison
-- Zone group evaluation
-- Hour band evaluation
-- Losing segment identification
+| Test Category | Passed |
+|---|---:|
+| Model evaluation | 9 |
+| Client account exclusion | 1 |
+| API and forecast validation | 10 |
+| Total | 20 |
 
-## 4. Model Evaluation Test Coverage
+## 4. API Validation
 
-| Component | Expected Behaviour |
-|---|---|
-| MAE | Correct absolute error calculation |
-| RMSE | Correct squared error calculation |
-| Overall evaluation | Aggregate model performance |
-| Zone group evaluation | Group errors by zone group |
-| Hour band evaluation | Group errors by time band |
-| Baseline comparison | Compare model and baseline errors |
-| Losing segments | Identify underperforming segments |
-| Report generation | Produce evaluation summaries |
+- Health endpoint verification.
+- Version endpoint verification.
+- Zone-level forecasts.
+- District-level forecasts.
+- Four-hour and 168-hour forecast validation.
+- District aggregation consistency.
+- Invalid forecast horizon rejection.
+- Invalid forecast level rejection.
 
 ## 5. Test Execution
 
-Tests can be executed using:
+Run the following command from the project root.
 
     python -m pytest -v
 
-## 6. Recorded Test Results
+## 6. Recorded Local Results
 
-| Test Category | Result |
-|---|---|
-| Model evaluation unit tests | 9 passed |
-| Project test suite at time of evaluation | 10 passed |
-| Data quality validation | Locally tested |
-| Latest main branch integration tests | Pending |
-| Production dataset evaluation | Pending |
+- Total tests: 20
+- Passed: 20
+- Failed: 0
+- Warnings: 18
+- Execution time: 0.87 seconds
 
-The recorded results reflect local development testing
-reported in Pull Request #8.
+## 7. Continuous Integration
 
-They do not represent certification of the latest
-main branch or the v2.0.0 release.
+GitHub Actions is configured to execute automated
+tests on main branch pushes, pull requests targeting
+main and version tag pushes.
 
-## 7. GitHub Contributions
+PR #11 CI was reported passing.
+Release tag CI verification remains pending.
 
-- PR #7: Data quality and pipeline validation
-- PR #8: Model error evaluation and baseline comparison
-- PR #9: Model evaluation documentation
+## 8. Limitations
 
-## 8. Individual Contribution
+- Live deployment testing remains pending.
+- Final production dataset validation remains pending.
+- Release tag verification remains pending.
 
-- Developed automated evaluation tests.
-- Contributed to data quality testing.
-- Tested model error calculation functionality.
-- Tested baseline comparison functionality.
-- Documented testing methodology and results.
+## 9. Conclusion
 
-## 9. Remaining Verification
-
-- Execute tests against the latest integrated code.
-- Validate actual forecasting model predictions.
-- Verify segment-level evaluation results.
-- Confirm district-level aggregation consistency.
-- Record final integration test results.
-
-## 10. Conclusion
-
-Local development tests passed for the model evaluation
-implementation. The testing framework supports
-reproducible validation of forecasting components.
-
-Final integration and production data testing remain
-necessary before complete release certification.
+All 20 automated tests passed locally on the API
+development branch. Final release verification
+is required before submission
