@@ -5,3 +5,5 @@ numpy
 pyarrow
 duckdb
 pytest
+
+httpx
